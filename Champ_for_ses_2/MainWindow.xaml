@@ -1,0 +1,37 @@
+﻿<Window x:Class="Champ_for_ses_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Champ_for_ses_2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <StackPanel>
+        <DataGrid x:Name="TableVM" AutoGenerateColumns="False" Width="770" Height="400">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Торговый автомат" Binding="{Binding infoVm}" />
+
+                <DataGridTemplateColumn Header="Провайдер">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding provider}" Height="25"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Загрузка сети">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ProgressBar Value="{Binding networkLoad}" Height="20"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Денежные средства" Binding="{Binding money}" />
+                <DataGridTextColumn Header="Последнее событие" Binding="{Binding lastEvent}" />
+                <DataGridTextColumn Header="Статус" Binding="{Binding status}" />
+                
+            </DataGrid.Columns>
+        </DataGrid>
+    </StackPanel>
+</Window>
